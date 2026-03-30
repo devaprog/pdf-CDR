@@ -1,0 +1,6 @@
+file,status,pdf_version,pages,yara_before,yara_after,yara_removed,pct_reduction,objects_removed,duration_ms
+full_threat.pdf,clean,1.3,1,19,12,7,36.8,8,38.7
+clean.pdf,clean,1.3,1,12,12,0,0.0,0,12.5
+suspicious.pdf,clean,1.3,1,13,12,1,7.7,2,11.2
+encrypted.pdf,quarantine,1.6,0,0,0,0,0.0,0,3.6
+fake.pdf,quarantine,unknown,0,0,0,0,0.0,0,1.0

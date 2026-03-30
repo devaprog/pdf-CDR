@@ -1,0 +1,106 @@
+[
+  {
+    "file_name": "clean.pdf",
+    "md5": "bc06b34dd61788efcaf65b0b4a4b57e0",
+    "sha256": "29803bb6ba0b4291bcf88593fa9ffae9d3f101ec500ce9bf4dbc4bd236d733fa",
+    "file_size": 666,
+    "status": "VALID",
+    "pdf_version": "1.3",
+    "is_encrypted": false,
+    "page_count": 1,
+    "total_objects": 4,
+    "total_streams": 0,
+    "suspicious_keywords": {},
+    "structure_anomalies": [],
+    "has_multiple_xref": false,
+    "xref_section_count": 1,
+    "validation_ms": 2.34,
+    "notes": [
+      "Binary comment after header (normal for binary PDFs).",
+      "No suspicious keywords detected in object dictionary keys."
+    ]
+  },
+  {
+    "file_name": "suspicious.pdf",
+    "md5": "3eb0cbb8c43702c0f4d1a5c084b64fc3",
+    "sha256": "55eac00dc80c7656c53194bfc5feebfa65c5bedbb9a04ee370432e7346769b0a",
+    "file_size": 559,
+    "status": "VALID",
+    "pdf_version": "1.3",
+    "is_encrypted": false,
+    "page_count": 1,
+    "total_objects": 4,
+    "total_streams": 0,
+    "suspicious_keywords": {},
+    "structure_anomalies": [],
+    "has_multiple_xref": false,
+    "xref_section_count": 1,
+    "validation_ms": 1.61,
+    "notes": [
+      "Binary comment after header (normal for binary PDFs).",
+      "No suspicious keywords detected in object dictionary keys."
+    ]
+  },
+  {
+    "file_name": "malicious_like.pdf",
+    "md5": "962093f6ed56a946f47df834f252b5af",
+    "sha256": "3d35383fa803dc8e27d0396ec1df6ee7727852d12dca43040d50488fb37240de",
+    "file_size": 869,
+    "status": "VALID",
+    "pdf_version": "1.3",
+    "is_encrypted": false,
+    "page_count": 1,
+    "total_objects": 5,
+    "total_streams": 0,
+    "suspicious_keywords": {},
+    "structure_anomalies": [],
+    "has_multiple_xref": false,
+    "xref_section_count": 1,
+    "validation_ms": 1.98,
+    "notes": [
+      "Binary comment after header (normal for binary PDFs).",
+      "No suspicious keywords detected in object dictionary keys."
+    ]
+  },
+  {
+    "file_name": "encrypted.pdf",
+    "md5": "4c66edc48af437c3e023bfa7c6319e62",
+    "sha256": "194ee7749523924d61fd2dac03903cadb28a172480ba9d7b3eb092ee30e21af9",
+    "file_size": 751,
+    "status": "ENCRYPTED",
+    "pdf_version": "1.6",
+    "is_encrypted": true,
+    "page_count": 0,
+    "total_objects": 0,
+    "total_streams": 0,
+    "suspicious_keywords": {},
+    "structure_anomalies": [],
+    "has_multiple_xref": false,
+    "xref_section_count": 1,
+    "validation_ms": 2.03,
+    "notes": [
+      "Binary comment after header (normal for binary PDFs).",
+      "PDF encryption flag is set (may be partial/DRM)."
+    ]
+  },
+  {
+    "file_name": "fake.pdf",
+    "md5": "ebce1c76d40bb0565beae41f37f8d436",
+    "sha256": "17d3787a72d95b6a4f7802dd1b8ee2cb27637f6307789c6456ce41dc3a48fd6a",
+    "file_size": 44,
+    "status": "MALFORMED",
+    "pdf_version": "unknown",
+    "is_encrypted": false,
+    "page_count": 0,
+    "total_objects": 0,
+    "total_streams": 0,
+    "suspicious_keywords": {},
+    "structure_anomalies": [],
+    "has_multiple_xref": false,
+    "xref_section_count": 1,
+    "validation_ms": 0.24,
+    "notes": [
+      "Quarantine reason: Not a PDF \u2014 %PDF- magic bytes not found."
+    ]
+  }
+]

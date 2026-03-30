@@ -1,0 +1,3108 @@
+{
+  "provenance": {
+    "description": "The 187 YARA rules in this project are sourced from 6 open-source repositories cited in the paper (Section V-A, references [57]\u2013[61]). No rules were written from scratch \u2014 all rules represent community-validated threat intelligence.",
+    "sources": {
+      "jsunpackn": {
+        "url": "http://jsunpack.jeek.org/",
+        "focus": "JavaScript PDF exploits via CVE-specific API calls",
+        "modifier": "decodedPDF \u2014 fires on decoded stream content",
+        "count": 13
+      },
+      "LPART/static_file_analysis": {
+        "url": "https://github.com/lprat/static_file_analysis/pdf.yar",
+        "focus": "Core PDF structural/behavioral indicators",
+        "count": 129
+      },
+      "InQuest/yara-rules": {
+        "url": "https://github.com/InQuest/yara-rules",
+        "focus": "Embedded executables, XDP-PDFs, IQY files",
+        "count": 4
+      },
+      "TyLabs/quicksand": {
+        "url": "https://github.com/tylabs/quicksand/quicksand_pdf.yara",
+        "focus": "Exploit kit detection (BlackHole, Phoenix, Bleeding Life)",
+        "count": 5
+      },
+      "ditekshen/detection": {
+        "url": "https://github.com/ditekshen/detection",
+        "focus": "Shellcode hash patterns, general malware",
+        "count": 0
+      },
+      "YARA-Rules/Maldoc_PDF": {
+        "url": "https://github.com/Yara-Rules/rules/maldocs/Maldoc_PDF.yar",
+        "focus": "Malicious document patterns",
+        "count": 0
+      }
+    }
+  },
+  "taxonomy": {
+    "description": "Rules are classified into 8 attack categories (A\u2013H). Each category maps to one or more disarm steps from Table 2 of the paper.",
+    "categories": {
+      "A_CVE_exploit": {
+        "description": "CVE-mapped exploit (known vulnerability)",
+        "rule_count": 28,
+        "disarm_steps": [
+          4,
+          5,
+          12
+        ],
+        "disarm_step_names": [
+          "JavaScript/ActionScript removal",
+          "Embedded content removal",
+          "PDF function removal"
+        ]
+      },
+      "B_JS_attack": {
+        "description": "JavaScript / ActionScript attack or obfuscation",
+        "rule_count": 12,
+        "disarm_steps": [
+          4
+        ],
+        "disarm_step_names": [
+          "JavaScript/ActionScript removal"
+        ]
+      },
+      "C_shellcode": {
+        "description": "Shellcode pattern (NOP sled, API hash, heap spray)",
+        "rule_count": 37,
+        "disarm_steps": [
+          4,
+          5
+        ],
+        "disarm_step_names": [
+          "JavaScript/ActionScript removal",
+          "Embedded content removal"
+        ]
+      },
+      "D_structural_anomaly": {
+        "description": "PDF structural anomaly (evasion / corruption)",
+        "rule_count": 9,
+        "disarm_steps": [],
+        "disarm_step_names": []
+      },
+      "E_phishing_uri": {
+        "description": "Phishing / URI / launch-action attack",
+        "rule_count": 8,
+        "disarm_steps": [
+          3,
+          9
+        ],
+        "disarm_step_names": [
+          "Link removal",
+          "Trigger and action removal"
+        ]
+      },
+      "G_form_xfa": {
+        "description": "AcroForm / XFA form exploit",
+        "rule_count": 2,
+        "disarm_steps": [
+          10,
+          11
+        ],
+        "disarm_step_names": [
+          "AcroForm removal",
+          "XFA removal"
+        ]
+      },
+      "H_embedded_object": {
+        "description": "Embedded malicious object (EXE, Office, Flash)",
+        "rule_count": 16,
+        "disarm_steps": [
+          5
+        ],
+        "disarm_step_names": [
+          "Embedded content removal"
+        ]
+      },
+      "UNKNOWN": {
+        "description": "Uncategorised \u2014 requires manual review",
+        "rule_count": 39,
+        "disarm_steps": [
+          4,
+          5
+        ],
+        "disarm_step_names": [
+          "JavaScript/ActionScript removal",
+          "Embedded content removal"
+        ]
+      }
+    }
+  },
+  "statistics": {
+    "total_rules_loaded": 151,
+    "rules_with_cve": 41,
+    "rules_by_category": {
+      "A_CVE_exploit": 28,
+      "UNKNOWN": 39,
+      "D_structural_anomaly": 9,
+      "G_form_xfa": 2,
+      "H_embedded_object": 16,
+      "C_shellcode": 37,
+      "B_JS_attack": 12,
+      "E_phishing_uri": 8
+    },
+    "rules_by_source": {
+      "jsunpackn": 13,
+      "LPART/static_file_analysis": 129,
+      "InQuest/yara-rules": 4,
+      "TyLabs/quicksand": 5
+    },
+    "total_string_patterns": 275
+  },
+  "rules": [
+    {
+      "rule_name": "Utilprintf",
+      "category": "A_CVE_exploit",
+      "category_description": "CVE-mapped exploit (known vulnerability)",
+      "source_repository": "jsunpackn",
+      "cve_references": [
+        "CVE-2008-2992"
+      ],
+      "disarm_steps": [
+        4,
+        5,
+        12
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal",
+        "PDF function removal"
+      ],
+      "string_patterns": 1,
+      "condition": "1 of them",
+      "tags": [
+        "decodedPDF"
+      ],
+      "impact": null
+    },
+    {
+      "rule_name": "SpellcustomDictionaryOpen",
+      "category": "A_CVE_exploit",
+      "category_description": "CVE-mapped exploit (known vulnerability)",
+      "source_repository": "jsunpackn",
+      "cve_references": [
+        "CVE-2009-1493"
+      ],
+      "disarm_steps": [
+        4,
+        5,
+        12
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal",
+        "PDF function removal"
+      ],
+      "string_patterns": 1,
+      "condition": "1 of them",
+      "tags": [
+        "decodedPDF"
+      ],
+      "impact": null
+    },
+    {
+      "rule_name": "printSeps",
+      "category": "A_CVE_exploit",
+      "category_description": "CVE-mapped exploit (known vulnerability)",
+      "source_repository": "jsunpackn",
+      "cve_references": [
+        "CVE-2010-4091"
+      ],
+      "disarm_steps": [
+        4,
+        5,
+        12
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal",
+        "PDF function removal"
+      ],
+      "string_patterns": 2,
+      "condition": "1 of them",
+      "tags": [
+        "decodedPDF"
+      ],
+      "impact": null
+    },
+    {
+      "rule_name": "getAnnots",
+      "category": "A_CVE_exploit",
+      "category_description": "CVE-mapped exploit (known vulnerability)",
+      "source_repository": "jsunpackn",
+      "cve_references": [
+        "CVE-2009-1492"
+      ],
+      "disarm_steps": [
+        4,
+        5,
+        12
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal",
+        "PDF function removal"
+      ],
+      "string_patterns": 1,
+      "condition": "1 of them",
+      "tags": [
+        "decodedPDF"
+      ],
+      "impact": "3"
+    },
+    {
+      "rule_name": "mediaNewplayer",
+      "category": "A_CVE_exploit",
+      "category_description": "CVE-mapped exploit (known vulnerability)",
+      "source_repository": "jsunpackn",
+      "cve_references": [
+        "CVE-2009-4324"
+      ],
+      "disarm_steps": [
+        4,
+        5,
+        12
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal",
+        "PDF function removal"
+      ],
+      "string_patterns": 1,
+      "condition": "1 of them",
+      "tags": [
+        "decodedPDF"
+      ],
+      "impact": null
+    },
+    {
+      "rule_name": "collectEmailInfo",
+      "category": "A_CVE_exploit",
+      "category_description": "CVE-mapped exploit (known vulnerability)",
+      "source_repository": "jsunpackn",
+      "cve_references": [
+        "CVE-2007-5659"
+      ],
+      "disarm_steps": [
+        4,
+        5,
+        12
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal",
+        "PDF function removal"
+      ],
+      "string_patterns": 1,
+      "condition": "1 of them",
+      "tags": [
+        "decodedPDF"
+      ],
+      "impact": null
+    },
+    {
+      "rule_name": "CollabgetIcon",
+      "category": "A_CVE_exploit",
+      "category_description": "CVE-mapped exploit (known vulnerability)",
+      "source_repository": "jsunpackn",
+      "cve_references": [
+        "CVE-2009-0927"
+      ],
+      "disarm_steps": [
+        4,
+        5,
+        12
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal",
+        "PDF function removal"
+      ],
+      "string_patterns": 1,
+      "condition": "1 of them",
+      "tags": [
+        "decodedPDF"
+      ],
+      "impact": null
+    },
+    {
+      "rule_name": "PDFobfuscation",
+      "category": "UNKNOWN",
+      "category_description": "Uncategorised \u2014 requires manual review",
+      "source_repository": "jsunpackn",
+      "cve_references": [],
+      "disarm_steps": [
+        4,
+        5
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal"
+      ],
+      "string_patterns": 1,
+      "condition": "1 of them",
+      "tags": [
+        "decodedPDF"
+      ],
+      "impact": "5"
+    },
+    {
+      "rule_name": "UnconfirmedPDFexploit",
+      "category": "UNKNOWN",
+      "category_description": "Uncategorised \u2014 requires manual review",
+      "source_repository": "jsunpackn",
+      "cve_references": [],
+      "disarm_steps": [
+        4,
+        5
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal"
+      ],
+      "string_patterns": 5,
+      "condition": "1 of them",
+      "tags": [
+        "decodedPDF"
+      ],
+      "impact": "0"
+    },
+    {
+      "rule_name": "DecodedGenericCLSID",
+      "category": "UNKNOWN",
+      "category_description": "Uncategorised \u2014 requires manual review",
+      "source_repository": "jsunpackn",
+      "cve_references": [],
+      "disarm_steps": [
+        4,
+        5
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal"
+      ],
+      "string_patterns": 1,
+      "condition": "1 of them",
+      "tags": [
+        "decodedOnly"
+      ],
+      "impact": "0"
+    },
+    {
+      "rule_name": "MSOfficeSnapshotViewer",
+      "category": "UNKNOWN",
+      "category_description": "Uncategorised \u2014 requires manual review",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [
+        "CVE-2008-2463"
+      ],
+      "disarm_steps": [
+        4,
+        5
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal"
+      ],
+      "string_patterns": 1,
+      "condition": "1 of them",
+      "tags": [],
+      "impact": "7"
+    },
+    {
+      "rule_name": "MSOfficeWebComponents",
+      "category": "UNKNOWN",
+      "category_description": "Uncategorised \u2014 requires manual review",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [
+        "CVE-2009-1136"
+      ],
+      "disarm_steps": [
+        4,
+        5
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal"
+      ],
+      "string_patterns": 3,
+      "condition": "1 of them",
+      "tags": [],
+      "impact": "7"
+    },
+    {
+      "rule_name": "COMObjectInstantiationMemoryCorruption",
+      "category": "UNKNOWN",
+      "category_description": "Uncategorised \u2014 requires manual review",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [
+        "CVE-2005-2127"
+      ],
+      "disarm_steps": [
+        4,
+        5
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal"
+      ],
+      "string_patterns": 1,
+      "condition": "1 of them",
+      "tags": [],
+      "impact": "7"
+    },
+    {
+      "rule_name": "MSDirectShowCLSID",
+      "category": "UNKNOWN",
+      "category_description": "Uncategorised \u2014 requires manual review",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [
+        "CVE-2008-0015"
+      ],
+      "disarm_steps": [
+        4,
+        5
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal"
+      ],
+      "string_patterns": 1,
+      "condition": "1 of them",
+      "tags": [],
+      "impact": "7"
+    },
+    {
+      "rule_name": "MSWindowsVMLElement",
+      "category": "UNKNOWN",
+      "category_description": "Uncategorised \u2014 requires manual review",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [
+        "CVE-2007-0024"
+      ],
+      "disarm_steps": [
+        4,
+        5
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal"
+      ],
+      "string_patterns": 1,
+      "condition": "1 of them",
+      "tags": [],
+      "impact": "7"
+    },
+    {
+      "rule_name": "MSsetSlice",
+      "category": "UNKNOWN",
+      "category_description": "Uncategorised \u2014 requires manual review",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [
+        "CVE-2006-3730"
+      ],
+      "disarm_steps": [
+        4,
+        5
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal"
+      ],
+      "string_patterns": 2,
+      "condition": "1 of them",
+      "tags": [],
+      "impact": "4"
+    },
+    {
+      "rule_name": "ActiveXDataObjectsMDAC",
+      "category": "UNKNOWN",
+      "category_description": "Uncategorised \u2014 requires manual review",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [
+        4,
+        5
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal"
+      ],
+      "string_patterns": 2,
+      "condition": "1 of them",
+      "tags": [],
+      "impact": "0"
+    },
+    {
+      "rule_name": "AOLSuperBuddyActiveX",
+      "category": "UNKNOWN",
+      "category_description": "Uncategorised \u2014 requires manual review",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [
+        "CVE-2006-5820"
+      ],
+      "disarm_steps": [
+        4,
+        5
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal"
+      ],
+      "string_patterns": 1,
+      "condition": "1 of them",
+      "tags": [],
+      "impact": "7"
+    },
+    {
+      "rule_name": "Alert",
+      "category": "UNKNOWN",
+      "category_description": "Uncategorised \u2014 requires manual review",
+      "source_repository": "jsunpackn",
+      "cve_references": [],
+      "disarm_steps": [
+        4,
+        5
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal"
+      ],
+      "string_patterns": 0,
+      "condition": "1 of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "Warning",
+      "category": "UNKNOWN",
+      "category_description": "Uncategorised \u2014 requires manual review",
+      "source_repository": "jsunpackn",
+      "cve_references": [],
+      "disarm_steps": [
+        4,
+        5
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal"
+      ],
+      "string_patterns": 0,
+      "condition": "1 of them",
+      "tags": [],
+      "impact": "5"
+    },
+    {
+      "rule_name": "DecodedMsg",
+      "category": "UNKNOWN",
+      "category_description": "Uncategorised \u2014 requires manual review",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [
+        4,
+        5
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal"
+      ],
+      "string_patterns": 0,
+      "condition": "1 of them",
+      "tags": [],
+      "impact": "0"
+    },
+    {
+      "rule_name": "DecodedIframe",
+      "category": "UNKNOWN",
+      "category_description": "Uncategorised \u2014 requires manual review",
+      "source_repository": "jsunpackn",
+      "cve_references": [],
+      "disarm_steps": [
+        4,
+        5
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal"
+      ],
+      "string_patterns": 1,
+      "condition": "1 of them",
+      "tags": [
+        "decodedOnly"
+      ],
+      "impact": "0"
+    },
+    {
+      "rule_name": "SuspicousBodyOnload",
+      "category": "UNKNOWN",
+      "category_description": "Uncategorised \u2014 requires manual review",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [
+        4,
+        5
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal"
+      ],
+      "string_patterns": 1,
+      "condition": "1 of them\n}\nrule MSIENestedSpan\n{\n\tmeta:\n\t\tref = \"CVE-2008-4844\"\n\t\timpact = 8\n\t\thide = true\n\tstrings:\n\t\t$cve20084844_1 =",
+      "tags": [],
+      "impact": "6"
+    },
+    {
+      "rule_name": "MSIEUseAfterFreePeersDll",
+      "category": "UNKNOWN",
+      "category_description": "Uncategorised \u2014 requires manual review",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [
+        "CVE-2010-0806"
+      ],
+      "disarm_steps": [
+        4,
+        5
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal"
+      ],
+      "string_patterns": 5,
+      "condition": "all of them",
+      "tags": [],
+      "impact": "5"
+    },
+    {
+      "rule_name": "cleaning_rule",
+      "category": "UNKNOWN",
+      "category_description": "Uncategorised \u2014 requires manual review",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [
+        4,
+        5
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal"
+      ],
+      "string_patterns": 0,
+      "condition": "any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "INDICATOR_PDF_IPDropper",
+      "category": "UNKNOWN",
+      "category_description": "Uncategorised \u2014 requires manual review",
+      "source_repository": "InQuest/yara-rules",
+      "cve_references": [],
+      "disarm_steps": [
+        4,
+        5
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal"
+      ],
+      "string_patterns": 1,
+      "condition": "uint32(0) == 0x46445025 and all of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "pdf_exploit_fontfile_SING_table_overflow_CVE_2010_2883_A_B",
+      "category": "A_CVE_exploit",
+      "category_description": "CVE-mapped exploit (known vulnerability)",
+      "source_repository": "TyLabs/quicksand",
+      "cve_references": [
+        "CVE-2010-2883"
+      ],
+      "disarm_steps": [
+        4,
+        5,
+        12
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal",
+        "PDF function removal"
+      ],
+      "string_patterns": 1,
+      "condition": "any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "blackhole2_pdf",
+      "category": "UNKNOWN",
+      "category_description": "Uncategorised \u2014 requires manual review",
+      "source_repository": "TyLabs/quicksand",
+      "cve_references": [],
+      "disarm_steps": [
+        4,
+        5
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal"
+      ],
+      "string_patterns": 18,
+      "condition": "18 of them",
+      "tags": [
+        "EK",
+        "PDF"
+      ],
+      "impact": null
+    },
+    {
+      "rule_name": "bleedinglife2_adobe_2010_2884_exploit",
+      "category": "UNKNOWN",
+      "category_description": "Uncategorised \u2014 requires manual review",
+      "source_repository": "TyLabs/quicksand",
+      "cve_references": [],
+      "disarm_steps": [
+        4,
+        5
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal"
+      ],
+      "string_patterns": 18,
+      "condition": "17 of them\n}\n\nrule bleedinglife2_adobe_2010_1297_exploit : EK PDF\n{\nmeta:\n   author = \"Josh Berry\"\n   date = \"2016-06-26",
+      "tags": [
+        "EK"
+      ],
+      "impact": null
+    },
+    {
+      "rule_name": "phoenix_pdf",
+      "category": "UNKNOWN",
+      "category_description": "Uncategorised \u2014 requires manual review",
+      "source_repository": "TyLabs/quicksand",
+      "cve_references": [],
+      "disarm_steps": [
+        4,
+        5
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal"
+      ],
+      "string_patterns": 12,
+      "condition": "11 of them\n}\n\nrule phoenix_pdf2 : EK PDF\n{\nmeta:\n   author = \"Josh Berry\"\n   date = \"2016-06-26\"\n   description = \"Phoen",
+      "tags": [
+        "EK",
+        "PDF"
+      ],
+      "impact": null
+    },
+    {
+      "rule_name": "phoenix_pdf3",
+      "category": "UNKNOWN",
+      "category_description": "Uncategorised \u2014 requires manual review",
+      "source_repository": "TyLabs/quicksand",
+      "cve_references": [],
+      "disarm_steps": [
+        4,
+        5
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal"
+      ],
+      "string_patterns": 0,
+      "condition": "",
+      "tags": [
+        "EK",
+        "PDF"
+      ],
+      "impact": null
+    },
+    {
+      "rule_name": "Action_In_PDF",
+      "category": "UNKNOWN",
+      "category_description": "Uncategorised \u2014 requires manual review",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [
+        4,
+        5
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal"
+      ],
+      "string_patterns": 0,
+      "condition": "$a",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "ASCIIDecode_In_PDF",
+      "category": "UNKNOWN",
+      "category_description": "Uncategorised \u2014 requires manual review",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [
+        4,
+        5
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal"
+      ],
+      "string_patterns": 0,
+      "condition": "$a",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "oldversion_In_PDF",
+      "category": "D_structural_anomaly",
+      "category_description": "PDF structural anomaly (evasion / corruption)",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [],
+      "disarm_step_names": [],
+      "string_patterns": 1,
+      "condition": "not $ver",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "invalide_structure_PDF",
+      "category": "D_structural_anomaly",
+      "category_description": "PDF structural anomaly (evasion / corruption)",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [],
+      "disarm_step_names": [],
+      "string_patterns": 1,
+      "condition": "$magic in (0..1024) and not $reg0 and not $reg1",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "XFA_exploit_in_PDF",
+      "category": "G_form_xfa",
+      "category_description": "AcroForm / XFA form exploit",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [
+        10,
+        11
+      ],
+      "disarm_step_names": [
+        "AcroForm removal",
+        "XFA removal"
+      ],
+      "string_patterns": 3,
+      "condition": "$xfa and $img and $tif and $nop\n}\n                     \nrule XFA_withJS_in_PDF {\n   meta:\n      description = \"Detects P",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "invalid_trailer_structure",
+      "category": "D_structural_anomaly",
+      "category_description": "PDF structural anomaly (evasion / corruption)",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [],
+      "disarm_step_names": [],
+      "string_patterns": 1,
+      "condition": "$magic in (0..1024) and not $reg0 and not $reg1",
+      "tags": [
+        "PDF",
+        "raw"
+      ],
+      "impact": null
+    },
+    {
+      "rule_name": "multiple_versions",
+      "category": "D_structural_anomaly",
+      "category_description": "PDF structural anomaly (evasion / corruption)",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [],
+      "disarm_step_names": [],
+      "string_patterns": 3,
+      "condition": "$magic in (0..1024) and #s0 > 1 and #s1 > 1",
+      "tags": [
+        "PDF",
+        "raw"
+      ],
+      "impact": null
+    },
+    {
+      "rule_name": "js_wrong_version",
+      "category": "D_structural_anomaly",
+      "category_description": "PDF structural anomaly (evasion / corruption)",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [],
+      "disarm_step_names": [],
+      "string_patterns": 2,
+      "condition": "$magic in (0..1024) and $js and not $ver\n}\n\nrule JBIG2_wrong_version : PDF raw\n{\n\tmeta:\n\t\tauthor = \"Glenn Edwards (@hidd",
+      "tags": [
+        "PDF",
+        "raw"
+      ],
+      "impact": null
+    },
+    {
+      "rule_name": "FlateDecode_wrong_version",
+      "category": "D_structural_anomaly",
+      "category_description": "PDF structural anomaly (evasion / corruption)",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [],
+      "disarm_step_names": [],
+      "string_patterns": 2,
+      "condition": "$magic in (0..1024) and $js and not $ver\n}\n\nrule embed_wrong_version : PDF raw\n{\n\tmeta:\n\t\tauthor = \"Glenn Edwards (@hidd",
+      "tags": [
+        "PDF",
+        "raw"
+      ],
+      "impact": null
+    },
+    {
+      "rule_name": "invalid_xref_numbers",
+      "category": "D_structural_anomaly",
+      "category_description": "PDF structural anomaly (evasion / corruption)",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [],
+      "disarm_step_names": [],
+      "string_patterns": 3,
+      "condition": "$magic in (0..1024) and not $reg0 and not $reg1",
+      "tags": [
+        "PDF",
+        "raw"
+      ],
+      "impact": null
+    },
+    {
+      "rule_name": "js_splitting",
+      "category": "D_structural_anomaly",
+      "category_description": "PDF structural anomaly (evasion / corruption)",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [],
+      "disarm_step_names": [],
+      "string_patterns": 5,
+      "condition": "$magic in (0..1024) and $js and 1 of ($s*)",
+      "tags": [
+        "PDF",
+        "raw"
+      ],
+      "impact": null
+    },
+    {
+      "rule_name": "header_evasion",
+      "category": "D_structural_anomaly",
+      "category_description": "PDF structural anomaly (evasion / corruption)",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [],
+      "disarm_step_names": [],
+      "string_patterns": 1,
+      "condition": "$magic in (5..1024) and #magic == 1\n}\n\nrule BlackHole_v2 : PDF raw\n{\n\tmeta:\n\t\tauthor = \"Glenn Edwards (@hiddenillusion)\"",
+      "tags": [
+        "PDF",
+        "raw"
+      ],
+      "impact": null
+    },
+    {
+      "rule_name": "XDP_embedded_PDF",
+      "category": "H_embedded_object",
+      "category_description": "Embedded malicious object (EXE, Office, Flash)",
+      "source_repository": "InQuest/yara-rules",
+      "cve_references": [],
+      "disarm_steps": [
+        5
+      ],
+      "disarm_step_names": [
+        "Embedded content removal"
+      ],
+      "string_patterns": 5,
+      "condition": "all of ($s*) and 1 of ($header*)\n}\n\nrule PDF_Embedded_Exe : PDF\n{\n\tmeta:\n\t\tref = \"https:\n\tstrings:\n    \t$header = {25 50",
+      "tags": [
+        "PDF",
+        "raw"
+      ],
+      "impact": null
+    },
+    {
+      "rule_name": "PDF_Document_with_Embedded_IQY_File",
+      "category": "H_embedded_object",
+      "category_description": "Embedded malicious object (EXE, Office, Flash)",
+      "source_repository": "InQuest/yara-rules",
+      "cve_references": [],
+      "disarm_steps": [
+        5
+      ],
+      "disarm_step_names": [
+        "Embedded content removal"
+      ],
+      "string_patterns": 1,
+      "condition": "$pdf_magic in (0..60)  and all of them\n}\n\nrule Adobe_Flash_DRM_Use_After_Free\n{    \n    meta:\n        note  = \"This YARA",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "swfdoc_hunter",
+      "category": "UNKNOWN",
+      "category_description": "Uncategorised \u2014 requires manual review",
+      "source_repository": "InQuest/yara-rules",
+      "cve_references": [],
+      "disarm_steps": [
+        4,
+        5
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal"
+      ],
+      "string_patterns": 2,
+      "condition": "$a and $b and not (uint16be(0x0) == 0x4d5a)",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "shellcode_hash__CloseHandle",
+      "category": "C_shellcode",
+      "category_description": "Shellcode pattern (NOP sled, API hash, heap spray)",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [
+        4,
+        5
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal"
+      ],
+      "string_patterns": 2,
+      "condition": "filesize < 1MB and any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "shellcode_hash__CreateFileA",
+      "category": "C_shellcode",
+      "category_description": "Shellcode pattern (NOP sled, API hash, heap spray)",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [
+        4,
+        5
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal"
+      ],
+      "string_patterns": 2,
+      "condition": "filesize < 1MB and any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "shellcode_hash__CreateProcessA",
+      "category": "C_shellcode",
+      "category_description": "Shellcode pattern (NOP sled, API hash, heap spray)",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [
+        4,
+        5
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal"
+      ],
+      "string_patterns": 2,
+      "condition": "filesize < 1MB and any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "shellcode_hash__DeleteFileA",
+      "category": "C_shellcode",
+      "category_description": "Shellcode pattern (NOP sled, API hash, heap spray)",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [
+        4,
+        5
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal"
+      ],
+      "string_patterns": 2,
+      "condition": "filesize < 1MB and any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "shellcode_hash__ExitProcess",
+      "category": "C_shellcode",
+      "category_description": "Shellcode pattern (NOP sled, API hash, heap spray)",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [
+        4,
+        5
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal"
+      ],
+      "string_patterns": 2,
+      "condition": "filesize < 1MB and any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "shellcode_hash__ExitThread",
+      "category": "C_shellcode",
+      "category_description": "Shellcode pattern (NOP sled, API hash, heap spray)",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [
+        4,
+        5
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal"
+      ],
+      "string_patterns": 2,
+      "condition": "filesize < 1MB and any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "shellcode_hash__GetProcAddress",
+      "category": "C_shellcode",
+      "category_description": "Shellcode pattern (NOP sled, API hash, heap spray)",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [
+        4,
+        5
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal"
+      ],
+      "string_patterns": 2,
+      "condition": "filesize < 1MB and any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "shellcode_hash__GetSystemDirectoryA",
+      "category": "C_shellcode",
+      "category_description": "Shellcode pattern (NOP sled, API hash, heap spray)",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [
+        4,
+        5
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal"
+      ],
+      "string_patterns": 2,
+      "condition": "filesize < 1MB and any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "shellcode_hash___hwrite",
+      "category": "C_shellcode",
+      "category_description": "Shellcode pattern (NOP sled, API hash, heap spray)",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [
+        4,
+        5
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal"
+      ],
+      "string_patterns": 2,
+      "condition": "filesize < 1MB and any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "shellcode_hash___lclose",
+      "category": "C_shellcode",
+      "category_description": "Shellcode pattern (NOP sled, API hash, heap spray)",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [
+        4,
+        5
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal"
+      ],
+      "string_patterns": 2,
+      "condition": "filesize < 1MB and any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "shellcode_hash___lcreat",
+      "category": "C_shellcode",
+      "category_description": "Shellcode pattern (NOP sled, API hash, heap spray)",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [
+        4,
+        5
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal"
+      ],
+      "string_patterns": 2,
+      "condition": "filesize < 1MB and any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "shellcode_hash__LoadLibraryA",
+      "category": "C_shellcode",
+      "category_description": "Shellcode pattern (NOP sled, API hash, heap spray)",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [
+        4,
+        5
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal"
+      ],
+      "string_patterns": 2,
+      "condition": "filesize < 1MB and any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "shellcode_hash___lwrite",
+      "category": "C_shellcode",
+      "category_description": "Shellcode pattern (NOP sled, API hash, heap spray)",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [
+        4,
+        5
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal"
+      ],
+      "string_patterns": 2,
+      "condition": "filesize < 1MB and any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "shellcode_hash__SetUnhandledExceptionFilter",
+      "category": "C_shellcode",
+      "category_description": "Shellcode pattern (NOP sled, API hash, heap spray)",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [
+        4,
+        5
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal"
+      ],
+      "string_patterns": 2,
+      "condition": "filesize < 1MB and any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "shellcode_hash__WaitForSingleObject",
+      "category": "C_shellcode",
+      "category_description": "Shellcode pattern (NOP sled, API hash, heap spray)",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [
+        4,
+        5
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal"
+      ],
+      "string_patterns": 2,
+      "condition": "filesize < 1MB and any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "shellcode_hash__WinExec",
+      "category": "C_shellcode",
+      "category_description": "Shellcode pattern (NOP sled, API hash, heap spray)",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [
+        4,
+        5
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal"
+      ],
+      "string_patterns": 2,
+      "condition": "filesize < 1MB and any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "shellcode_hash__WriteFile",
+      "category": "C_shellcode",
+      "category_description": "Shellcode pattern (NOP sled, API hash, heap spray)",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [
+        4,
+        5
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal"
+      ],
+      "string_patterns": 2,
+      "condition": "filesize < 1MB and any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "shellcode_hash__accept",
+      "category": "C_shellcode",
+      "category_description": "Shellcode pattern (NOP sled, API hash, heap spray)",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [
+        4,
+        5
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal"
+      ],
+      "string_patterns": 2,
+      "condition": "filesize < 1MB and any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "shellcode_hash__bind",
+      "category": "C_shellcode",
+      "category_description": "Shellcode pattern (NOP sled, API hash, heap spray)",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [
+        4,
+        5
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal"
+      ],
+      "string_patterns": 2,
+      "condition": "filesize < 1MB and any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "shellcode_hash__closesocket",
+      "category": "C_shellcode",
+      "category_description": "Shellcode pattern (NOP sled, API hash, heap spray)",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [
+        4,
+        5
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal"
+      ],
+      "string_patterns": 2,
+      "condition": "filesize < 1MB and any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "shellcode_hash__connect",
+      "category": "C_shellcode",
+      "category_description": "Shellcode pattern (NOP sled, API hash, heap spray)",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [
+        4,
+        5
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal"
+      ],
+      "string_patterns": 2,
+      "condition": "filesize < 1MB and any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "shellcode_hash__listen",
+      "category": "C_shellcode",
+      "category_description": "Shellcode pattern (NOP sled, API hash, heap spray)",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [
+        4,
+        5
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal"
+      ],
+      "string_patterns": 2,
+      "condition": "filesize < 1MB and any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "shellcode_hash__recv",
+      "category": "C_shellcode",
+      "category_description": "Shellcode pattern (NOP sled, API hash, heap spray)",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [
+        4,
+        5
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal"
+      ],
+      "string_patterns": 2,
+      "condition": "filesize < 1MB and any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "shellcode_hash__send",
+      "category": "C_shellcode",
+      "category_description": "Shellcode pattern (NOP sled, API hash, heap spray)",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [
+        4,
+        5
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal"
+      ],
+      "string_patterns": 2,
+      "condition": "filesize < 1MB and any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "shellcode_hash__socket",
+      "category": "C_shellcode",
+      "category_description": "Shellcode pattern (NOP sled, API hash, heap spray)",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [
+        4,
+        5
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal"
+      ],
+      "string_patterns": 2,
+      "condition": "filesize < 1MB and any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "shellcode_hash__WSASocketA",
+      "category": "C_shellcode",
+      "category_description": "Shellcode pattern (NOP sled, API hash, heap spray)",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [
+        4,
+        5
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal"
+      ],
+      "string_patterns": 2,
+      "condition": "filesize < 1MB and any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "shellcode_hash__WSAStartup",
+      "category": "C_shellcode",
+      "category_description": "Shellcode pattern (NOP sled, API hash, heap spray)",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [
+        4,
+        5
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal"
+      ],
+      "string_patterns": 2,
+      "condition": "filesize < 1MB and any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "shellcode_hash__URLDownloadToFileA",
+      "category": "C_shellcode",
+      "category_description": "Shellcode pattern (NOP sled, API hash, heap spray)",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [
+        4,
+        5
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal"
+      ],
+      "string_patterns": 2,
+      "condition": "filesize < 1MB and any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "suspicious_shellcode_NOP_Sled",
+      "category": "C_shellcode",
+      "category_description": "Shellcode pattern (NOP sled, API hash, heap spray)",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [
+        4,
+        5
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal"
+      ],
+      "string_patterns": 2,
+      "condition": "filesize < 1MB and any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "suspicious_obfuscation_using_unescape",
+      "category": "B_JS_attack",
+      "category_description": "JavaScript / ActionScript attack or obfuscation",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [
+        4
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal"
+      ],
+      "string_patterns": 6,
+      "condition": "any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "suspicious_string_nopblock",
+      "category": "C_shellcode",
+      "category_description": "Shellcode pattern (NOP sled, API hash, heap spray)",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [
+        4,
+        5
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal"
+      ],
+      "string_patterns": 1,
+      "condition": "filesize < 1MB and any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "suspicious_javascript_object",
+      "category": "B_JS_attack",
+      "category_description": "JavaScript / ActionScript attack or obfuscation",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [
+        4
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal"
+      ],
+      "string_patterns": 2,
+      "condition": "any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "suspicious_EmbeddedFile_my_rule_object",
+      "category": "UNKNOWN",
+      "category_description": "Uncategorised \u2014 requires manual review",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [
+        4,
+        5
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal"
+      ],
+      "string_patterns": 1,
+      "condition": "$embed",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "suspicious_javascript_in_XFA_block",
+      "category": "B_JS_attack",
+      "category_description": "JavaScript / ActionScript attack or obfuscation",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [
+        4
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal"
+      ],
+      "string_patterns": 2,
+      "condition": "any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "suspicious_pdf_embedded_PDF_file",
+      "category": "H_embedded_object",
+      "category_description": "Embedded malicious object (EXE, Office, Flash)",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [
+        5
+      ],
+      "disarm_step_names": [
+        "Embedded content removal"
+      ],
+      "string_patterns": 1,
+      "condition": "any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "suspicious_obfuscation_toString",
+      "category": "B_JS_attack",
+      "category_description": "JavaScript / ActionScript attack or obfuscation",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [
+        4
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal"
+      ],
+      "string_patterns": 1,
+      "condition": "filesize < 1MB and any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "suspicious_obfuscation_using_substr",
+      "category": "B_JS_attack",
+      "category_description": "JavaScript / ActionScript attack or obfuscation",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [
+        4
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal"
+      ],
+      "string_patterns": 1,
+      "condition": "filesize < 1MB and any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "suspicious_obfuscation_using_String_replace",
+      "category": "B_JS_attack",
+      "category_description": "JavaScript / ActionScript attack or obfuscation",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [
+        4
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal"
+      ],
+      "string_patterns": 2,
+      "condition": "filesize < 1MB and any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "suspicious_obfuscation_using_String_fromCharCode",
+      "category": "B_JS_attack",
+      "category_description": "JavaScript / ActionScript attack or obfuscation",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [
+        4
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal"
+      ],
+      "string_patterns": 4,
+      "condition": "any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "suspicious_obfuscation_using_substring",
+      "category": "B_JS_attack",
+      "category_description": "JavaScript / ActionScript attack or obfuscation",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [
+        4
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal"
+      ],
+      "string_patterns": 1,
+      "condition": "filesize < 1MB and any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "suspicious_obfuscation_using_util_byteToChar",
+      "category": "B_JS_attack",
+      "category_description": "JavaScript / ActionScript attack or obfuscation",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [
+        4
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal"
+      ],
+      "string_patterns": 1,
+      "condition": "filesize < 1MB and any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "suspicious_string_Shellcode_NOP_sled",
+      "category": "C_shellcode",
+      "category_description": "Shellcode pattern (NOP sled, API hash, heap spray)",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [
+        4,
+        5
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal"
+      ],
+      "string_patterns": 1,
+      "condition": "filesize < 1MB and any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "suspicious_string_heap_spray_shellcode",
+      "category": "C_shellcode",
+      "category_description": "Shellcode pattern (NOP sled, API hash, heap spray)",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [
+        4,
+        5
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal"
+      ],
+      "string_patterns": 1,
+      "condition": "any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "suspicious_string_shellcode",
+      "category": "C_shellcode",
+      "category_description": "Shellcode pattern (NOP sled, API hash, heap spray)",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [
+        4,
+        5
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal"
+      ],
+      "string_patterns": 1,
+      "condition": "filesize < 1MB and any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "suspicious_string__Run_Sploit_",
+      "category": "C_shellcode",
+      "category_description": "Shellcode pattern (NOP sled, API hash, heap spray)",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [
+        4,
+        5
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal"
+      ],
+      "string_patterns": 1,
+      "condition": "filesize < 1MB and any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "suspicious_string__HeapSpray_",
+      "category": "C_shellcode",
+      "category_description": "Shellcode pattern (NOP sled, API hash, heap spray)",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [
+        4,
+        5
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal"
+      ],
+      "string_patterns": 1,
+      "condition": "filesize < 1MB and any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "suspicious_flash_writeMultiByte",
+      "category": "UNKNOWN",
+      "category_description": "Uncategorised \u2014 requires manual review",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [
+        4,
+        5
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal"
+      ],
+      "string_patterns": 1,
+      "condition": "filesize < 1MB and any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "suspicious_flash_addFrameScript",
+      "category": "UNKNOWN",
+      "category_description": "Uncategorised \u2014 requires manual review",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [
+        4,
+        5
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal"
+      ],
+      "string_patterns": 1,
+      "condition": "filesize < 1MB and any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "suspicious_flash_Adobe_Shockwave_Flash_in_a_PDF_define_obj_type",
+      "category": "UNKNOWN",
+      "category_description": "Uncategorised \u2014 requires manual review",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [
+        4,
+        5
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal"
+      ],
+      "string_patterns": 1,
+      "condition": "any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "suspicious_flash_obfuscated_name",
+      "category": "UNKNOWN",
+      "category_description": "Uncategorised \u2014 requires manual review",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [
+        4,
+        5
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal"
+      ],
+      "string_patterns": 1,
+      "condition": "any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "pdf_exploit_FlateDecode_Stream_Predictor_02_Integer_Overflow_CVE_2009_3459",
+      "category": "A_CVE_exploit",
+      "category_description": "CVE-mapped exploit (known vulnerability)",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [
+        "CVE-2009-3459"
+      ],
+      "disarm_steps": [
+        4,
+        5,
+        12
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal",
+        "PDF function removal"
+      ],
+      "string_patterns": 0,
+      "condition": "any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "pdf_exploit_colors_number_is_high_CVE_2009_3459",
+      "category": "A_CVE_exploit",
+      "category_description": "CVE-mapped exploit (known vulnerability)",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [
+        "CVE-2009-3459"
+      ],
+      "disarm_steps": [
+        4,
+        5,
+        12
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal",
+        "PDF function removal"
+      ],
+      "string_patterns": 0,
+      "condition": "any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "pdf_exploit_URI_directory_traversal",
+      "category": "E_phishing_uri",
+      "category_description": "Phishing / URI / launch-action attack",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [
+        3,
+        9
+      ],
+      "disarm_step_names": [
+        "Link removal",
+        "Trigger and action removal"
+      ],
+      "string_patterns": 0,
+      "condition": "any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "pdf_exploit_URI_directory_traversal_system32",
+      "category": "E_phishing_uri",
+      "category_description": "Phishing / URI / launch-action attack",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [
+        3,
+        9
+      ],
+      "disarm_step_names": [
+        "Link removal",
+        "Trigger and action removal"
+      ],
+      "string_patterns": 1,
+      "condition": "any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "pdf_exploit_execute_EXE_file",
+      "category": "E_phishing_uri",
+      "category_description": "Phishing / URI / launch-action attack",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [
+        3,
+        9
+      ],
+      "disarm_step_names": [
+        "Link removal",
+        "Trigger and action removal"
+      ],
+      "string_patterns": 0,
+      "condition": "any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "pdf_warning_openaction",
+      "category": "E_phishing_uri",
+      "category_description": "Phishing / URI / launch-action attack",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [
+        3,
+        9
+      ],
+      "disarm_step_names": [
+        "Link removal",
+        "Trigger and action removal"
+      ],
+      "string_patterns": 0,
+      "condition": "any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "pdf_exploit_access_system32_directory",
+      "category": "E_phishing_uri",
+      "category_description": "Phishing / URI / launch-action attack",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [
+        3,
+        9
+      ],
+      "disarm_step_names": [
+        "Link removal",
+        "Trigger and action removal"
+      ],
+      "string_patterns": 0,
+      "condition": "any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "pdf_warning_remote_action",
+      "category": "E_phishing_uri",
+      "category_description": "Phishing / URI / launch-action attack",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [
+        3,
+        9
+      ],
+      "disarm_step_names": [
+        "Link removal",
+        "Trigger and action removal"
+      ],
+      "string_patterns": 0,
+      "condition": "any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "pdf_exploit_execute_action_command",
+      "category": "E_phishing_uri",
+      "category_description": "Phishing / URI / launch-action attack",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [
+        3,
+        9
+      ],
+      "disarm_step_names": [
+        "Link removal",
+        "Trigger and action removal"
+      ],
+      "string_patterns": 1,
+      "condition": "any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "pdf_exploit_printSeps_memory_heap_corruption_CVE_2010_4091",
+      "category": "A_CVE_exploit",
+      "category_description": "CVE-mapped exploit (known vulnerability)",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [
+        "CVE-2010-4091"
+      ],
+      "disarm_steps": [
+        4,
+        5,
+        12
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal",
+        "PDF function removal"
+      ],
+      "string_patterns": 1,
+      "condition": "filesize < 1MB and any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "suspicious_obfuscation_jjencoded_javascript",
+      "category": "B_JS_attack",
+      "category_description": "JavaScript / ActionScript attack or obfuscation",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [
+        4
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal"
+      ],
+      "string_patterns": 2,
+      "condition": "any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "suspicious_obfuscation_getAnnots_access_blocks",
+      "category": "UNKNOWN",
+      "category_description": "Uncategorised \u2014 requires manual review",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [
+        4,
+        5
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal"
+      ],
+      "string_patterns": 2,
+      "condition": "any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "suspicious_obfuscation_info_Trailer_to_access_blocks",
+      "category": "UNKNOWN",
+      "category_description": "Uncategorised \u2014 requires manual review",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [
+        4,
+        5
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal"
+      ],
+      "string_patterns": 1,
+      "condition": "any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "suspicious_obfuscation_using_app_setTimeOut_to_eval_code",
+      "category": "B_JS_attack",
+      "category_description": "JavaScript / ActionScript attack or obfuscation",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [
+        4
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal"
+      ],
+      "string_patterns": 1,
+      "condition": "any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "suspicious_string__shellcode_",
+      "category": "C_shellcode",
+      "category_description": "Shellcode pattern (NOP sled, API hash, heap spray)",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [
+        4,
+        5
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal"
+      ],
+      "string_patterns": 1,
+      "condition": "any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "pdf_exploit_Collab_collectEmailInfo_CVE_2008_0655",
+      "category": "A_CVE_exploit",
+      "category_description": "CVE-mapped exploit (known vulnerability)",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [
+        "CVE-2008-0655"
+      ],
+      "disarm_steps": [
+        4,
+        5,
+        12
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal",
+        "PDF function removal"
+      ],
+      "string_patterns": 3,
+      "condition": "any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "pdf_exploit_Collab_getIcon_CVE_2009_0927",
+      "category": "A_CVE_exploit",
+      "category_description": "CVE-mapped exploit (known vulnerability)",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [
+        "CVE-2009-0927"
+      ],
+      "disarm_steps": [
+        4,
+        5,
+        12
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal",
+        "PDF function removal"
+      ],
+      "string_patterns": 3,
+      "condition": "any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "pdf_suspicious_util_printd_used_to_fill_buffers",
+      "category": "UNKNOWN",
+      "category_description": "Uncategorised \u2014 requires manual review",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [
+        4,
+        5
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal"
+      ],
+      "string_patterns": 1,
+      "condition": "any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "pdf_exploit_media_newPlayer_CVE_2009_4324",
+      "category": "A_CVE_exploit",
+      "category_description": "CVE-mapped exploit (known vulnerability)",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [
+        "CVE-2009-4324"
+      ],
+      "disarm_steps": [
+        4,
+        5,
+        12
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal",
+        "PDF function removal"
+      ],
+      "string_patterns": 6,
+      "condition": "any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "pdf_exploit_spell_customDictionaryOpen_CVE_2009_1493",
+      "category": "A_CVE_exploit",
+      "category_description": "CVE-mapped exploit (known vulnerability)",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [
+        "CVE-2009-1493"
+      ],
+      "disarm_steps": [
+        4,
+        5,
+        12
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal",
+        "PDF function removal"
+      ],
+      "string_patterns": 2,
+      "condition": "any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "pdf_exploit_util_printf_CVE_2008_2992",
+      "category": "A_CVE_exploit",
+      "category_description": "CVE-mapped exploit (known vulnerability)",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [
+        "CVE-2008-2992"
+      ],
+      "disarm_steps": [
+        4,
+        5,
+        12
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal",
+        "PDF function removal"
+      ],
+      "string_patterns": 1,
+      "condition": "any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "pdf_exploit_using_TIFF_overflow_CVE_2010_0188",
+      "category": "A_CVE_exploit",
+      "category_description": "CVE-mapped exploit (known vulnerability)",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [
+        "CVE-2010-0188"
+      ],
+      "disarm_steps": [
+        4,
+        5,
+        12
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal",
+        "PDF function removal"
+      ],
+      "string_patterns": 1,
+      "condition": "any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "suspicious_string_TIFF_overflow_exploit_tif_name_CVE_2010_0188",
+      "category": "UNKNOWN",
+      "category_description": "Uncategorised \u2014 requires manual review",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [
+        "CVE-2010-0188"
+      ],
+      "disarm_steps": [
+        4,
+        5
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal"
+      ],
+      "string_patterns": 1,
+      "condition": "any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "suspicious_string_base_64_nop_sled_used_in_TIFF_overflow_CVE_2010_0188",
+      "category": "UNKNOWN",
+      "category_description": "Uncategorised \u2014 requires manual review",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [
+        "CVE-2010-0188"
+      ],
+      "disarm_steps": [
+        4,
+        5
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal"
+      ],
+      "string_patterns": 4,
+      "condition": "any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "pdf_exploit_TIFF_overflow_CVE_2010_0188",
+      "category": "A_CVE_exploit",
+      "category_description": "CVE-mapped exploit (known vulnerability)",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [
+        "CVE-2010-0188"
+      ],
+      "disarm_steps": [
+        4,
+        5,
+        12
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal",
+        "PDF function removal"
+      ],
+      "string_patterns": 1,
+      "condition": "any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "pdf_execute_access_system32_directory",
+      "category": "E_phishing_uri",
+      "category_description": "Phishing / URI / launch-action attack",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [
+        3,
+        9
+      ],
+      "disarm_step_names": [
+        "Link removal",
+        "Trigger and action removal"
+      ],
+      "string_patterns": 0,
+      "condition": "any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "suspicious_string_obfuscated_unicode_NOP_sled",
+      "category": "C_shellcode",
+      "category_description": "Shellcode pattern (NOP sled, API hash, heap spray)",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [
+        4,
+        5
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal"
+      ],
+      "string_patterns": 1,
+      "condition": "any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "suspicious_flash_Embedded_Flash",
+      "category": "H_embedded_object",
+      "category_description": "Embedded malicious object (EXE, Office, Flash)",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [
+        5
+      ],
+      "disarm_step_names": [
+        "Embedded content removal"
+      ],
+      "string_patterns": 7,
+      "condition": "any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "suspicious_flash_Embedded_Flash_define_obj",
+      "category": "H_embedded_object",
+      "category_description": "Embedded malicious object (EXE, Office, Flash)",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [
+        5
+      ],
+      "disarm_step_names": [
+        "Embedded content removal"
+      ],
+      "string_patterns": 2,
+      "condition": "any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "pdf_exploit_fontfile_SING_table_overflow_CVE_2010_2883_generic",
+      "category": "A_CVE_exploit",
+      "category_description": "CVE-mapped exploit (known vulnerability)",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [
+        "CVE-2010-2883"
+      ],
+      "disarm_steps": [
+        4,
+        5,
+        12
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal",
+        "PDF function removal"
+      ],
+      "string_patterns": 2,
+      "condition": "$h_reg1 in (0..400) and $h_hex2 in (0..500)",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "pdf_exploit_fontfile_SING_table_overflow_CVE_2010_2883_A",
+      "category": "A_CVE_exploit",
+      "category_description": "CVE-mapped exploit (known vulnerability)",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [
+        "CVE-2010-2883"
+      ],
+      "disarm_steps": [
+        4,
+        5,
+        12
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal",
+        "PDF function removal"
+      ],
+      "string_patterns": 1,
+      "condition": "any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "flash_exploit_CVE_2011_0609",
+      "category": "A_CVE_exploit",
+      "category_description": "CVE-mapped exploit (known vulnerability)",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [
+        "CVE-2011-0609"
+      ],
+      "disarm_steps": [
+        4,
+        5,
+        12
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal",
+        "PDF function removal"
+      ],
+      "string_patterns": 3,
+      "condition": "any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "flash_exploit_CVE_2011_0611",
+      "category": "A_CVE_exploit",
+      "category_description": "CVE-mapped exploit (known vulnerability)",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [
+        "CVE-2011-0611"
+      ],
+      "disarm_steps": [
+        4,
+        5,
+        12
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal",
+        "PDF function removal"
+      ],
+      "string_patterns": 7,
+      "condition": "any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "flash_suspicious_jit_spray",
+      "category": "UNKNOWN",
+      "category_description": "Uncategorised \u2014 requires manual review",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [
+        4,
+        5
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal"
+      ],
+      "string_patterns": 1,
+      "condition": "any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "pdf_exploit_U3D_CVE_2011_2462_A",
+      "category": "A_CVE_exploit",
+      "category_description": "CVE-mapped exploit (known vulnerability)",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [
+        "CVE-2011-2462"
+      ],
+      "disarm_steps": [
+        4,
+        5,
+        12
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal",
+        "PDF function removal"
+      ],
+      "string_patterns": 1,
+      "condition": "any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "pdf_exploit_PRC_CVE_2011_4369_A",
+      "category": "A_CVE_exploit",
+      "category_description": "CVE-mapped exploit (known vulnerability)",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [
+        "CVE-2011-4369"
+      ],
+      "disarm_steps": [
+        4,
+        5,
+        12
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal",
+        "PDF function removal"
+      ],
+      "string_patterns": 1,
+      "condition": "any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "flash_exploit_flash_calling_malformed_MP4_CVE_2012_0754",
+      "category": "A_CVE_exploit",
+      "category_description": "CVE-mapped exploit (known vulnerability)",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [
+        "CVE-2012-0754"
+      ],
+      "disarm_steps": [
+        4,
+        5,
+        12
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal",
+        "PDF function removal"
+      ],
+      "string_patterns": 1,
+      "condition": "any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "flash_exploit_MP4_Loader_CVE_2012_0754_B",
+      "category": "UNKNOWN",
+      "category_description": "Uncategorised \u2014 requires manual review",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [
+        "CVE-2012-0754"
+      ],
+      "disarm_steps": [
+        4,
+        5
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal"
+      ],
+      "string_patterns": 1,
+      "condition": "any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "flash_exploit_MP4_CVE_2012_0754",
+      "category": "UNKNOWN",
+      "category_description": "Uncategorised \u2014 requires manual review",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [
+        "CVE-2012-0754"
+      ],
+      "disarm_steps": [
+        4,
+        5
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal"
+      ],
+      "string_patterns": 1,
+      "condition": "any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "pdf_exploit_Sandbox_Bypass_CVE_2013_0641",
+      "category": "G_form_xfa",
+      "category_description": "AcroForm / XFA form exploit",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [
+        "CVE-2013-0641"
+      ],
+      "disarm_steps": [
+        10,
+        11
+      ],
+      "disarm_step_names": [
+        "AcroForm removal",
+        "XFA removal"
+      ],
+      "string_patterns": 1,
+      "condition": "any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "pdf_exploit_BMP_RLE_integer_heap_overflow_CVE_2013_2729",
+      "category": "A_CVE_exploit",
+      "category_description": "CVE-mapped exploit (known vulnerability)",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [
+        "CVE-2013-2729"
+      ],
+      "disarm_steps": [
+        4,
+        5,
+        12
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal",
+        "PDF function removal"
+      ],
+      "string_patterns": 2,
+      "condition": "any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "pdf_exploit_ToolButton_use_after_free_CVE_2014_0496",
+      "category": "A_CVE_exploit",
+      "category_description": "CVE-mapped exploit (known vulnerability)",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [
+        "CVE-2014-0496"
+      ],
+      "disarm_steps": [
+        4,
+        5,
+        12
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal",
+        "PDF function removal"
+      ],
+      "string_patterns": 2,
+      "condition": "any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "suspicious_javascript_addToolButton",
+      "category": "B_JS_attack",
+      "category_description": "JavaScript / ActionScript attack or obfuscation",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [
+        4
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal"
+      ],
+      "string_patterns": 1,
+      "condition": "any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "suspicious_embedded_doc_file",
+      "category": "H_embedded_object",
+      "category_description": "Embedded malicious object (EXE, Office, Flash)",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [
+        5
+      ],
+      "disarm_step_names": [
+        "Embedded content removal"
+      ],
+      "string_patterns": 0,
+      "condition": "any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "suspicious_embedded_xls_file",
+      "category": "H_embedded_object",
+      "category_description": "Embedded malicious object (EXE, Office, Flash)",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [
+        5
+      ],
+      "disarm_step_names": [
+        "Embedded content removal"
+      ],
+      "string_patterns": 0,
+      "condition": "any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "suspicious_embedded_ppt_file",
+      "category": "H_embedded_object",
+      "category_description": "Embedded malicious object (EXE, Office, Flash)",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [
+        5
+      ],
+      "disarm_step_names": [
+        "Embedded content removal"
+      ],
+      "string_patterns": 0,
+      "condition": "any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "suspicious_embedded_scr_file",
+      "category": "H_embedded_object",
+      "category_description": "Embedded malicious object (EXE, Office, Flash)",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [
+        5
+      ],
+      "disarm_step_names": [
+        "Embedded content removal"
+      ],
+      "string_patterns": 0,
+      "condition": "any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "suspicious_embedded_exe_file",
+      "category": "H_embedded_object",
+      "category_description": "Embedded malicious object (EXE, Office, Flash)",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [
+        5
+      ],
+      "disarm_step_names": [
+        "Embedded content removal"
+      ],
+      "string_patterns": 0,
+      "condition": "any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "suspicious_embedded_bat_file",
+      "category": "H_embedded_object",
+      "category_description": "Embedded malicious object (EXE, Office, Flash)",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [
+        5
+      ],
+      "disarm_step_names": [
+        "Embedded content removal"
+      ],
+      "string_patterns": 0,
+      "condition": "any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "suspicious_embedded_rtf_file",
+      "category": "H_embedded_object",
+      "category_description": "Embedded malicious object (EXE, Office, Flash)",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [
+        5
+      ],
+      "disarm_step_names": [
+        "Embedded content removal"
+      ],
+      "string_patterns": 0,
+      "condition": "any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "suspicious_embedded_mso_file",
+      "category": "H_embedded_object",
+      "category_description": "Embedded malicious object (EXE, Office, Flash)",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [
+        5
+      ],
+      "disarm_step_names": [
+        "Embedded content removal"
+      ],
+      "string_patterns": 0,
+      "condition": "any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "suspicious_embedded_html_file",
+      "category": "H_embedded_object",
+      "category_description": "Embedded malicious object (EXE, Office, Flash)",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [
+        5
+      ],
+      "disarm_step_names": [
+        "Embedded content removal"
+      ],
+      "string_patterns": 0,
+      "condition": "any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "suspicious_embedded_OLE_document_header",
+      "category": "H_embedded_object",
+      "category_description": "Embedded malicious object (EXE, Office, Flash)",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [
+        5
+      ],
+      "disarm_step_names": [
+        "Embedded content removal"
+      ],
+      "string_patterns": 1,
+      "condition": "$h_reg1 at 0",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "suspicious_embedded_external_content",
+      "category": "H_embedded_object",
+      "category_description": "Embedded malicious object (EXE, Office, Flash)",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [],
+      "disarm_steps": [
+        5
+      ],
+      "disarm_step_names": [
+        "Embedded content removal"
+      ],
+      "string_patterns": 1,
+      "condition": "any of them",
+      "tags": [],
+      "impact": null
+    },
+    {
+      "rule_name": "pdf_exploit_Corrupted_JPEG2000_CVE_2018_4990",
+      "category": "A_CVE_exploit",
+      "category_description": "CVE-mapped exploit (known vulnerability)",
+      "source_repository": "LPART/static_file_analysis",
+      "cve_references": [
+        "CVE-2018-4990"
+      ],
+      "disarm_steps": [
+        4,
+        5,
+        12
+      ],
+      "disarm_step_names": [
+        "JavaScript/ActionScript removal",
+        "Embedded content removal",
+        "PDF function removal"
+      ],
+      "string_patterns": 1,
+      "condition": "$h_hex1",
+      "tags": [],
+      "impact": null
+    }
+  ]
+}

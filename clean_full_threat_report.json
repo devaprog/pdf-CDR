@@ -1,0 +1,683 @@
+{
+  "input_path": "/home/claude/pdf_cdr/samples/full_threat.pdf",
+  "output_path": "/home/claude/pdf_cdr/outputs/clean_full_threat.pdf",
+  "quarantine_path": null,
+  "status": "clean",
+  "total_duration_ms": 38.66,
+  "yara_rules_before": 19,
+  "yara_rules_after": 12,
+  "yara_rules_removed": 7,
+  "validation": {
+    "file_name": "full_threat.pdf",
+    "md5": "64a3cb330fae8a6ad164c680f9b38fcb",
+    "sha256": "46c19890ea1bbad674485a4ccfee6c8a2b9863df930491f80ad030cc0c504273",
+    "file_size": 1798,
+    "status": "VALID",
+    "pdf_version": "1.3",
+    "is_encrypted": false,
+    "page_count": 1,
+    "total_objects": 11,
+    "total_streams": 0,
+    "suspicious_keywords": {},
+    "structure_anomalies": [],
+    "has_multiple_xref": false,
+    "xref_section_count": 1,
+    "validation_ms": 3.25,
+    "notes": [
+      "Binary comment after header (normal for binary PDFs).",
+      "No suspicious keywords detected in object dictionary keys."
+    ]
+  },
+  "yara_pre": {
+    "file_path": "/home/claude/pdf_cdr/samples/full_threat.pdf",
+    "scan_duration_ms": 4.83,
+    "match_count": 19,
+    "matched_rules": [
+      {
+        "rule": "Utilprintf",
+        "category": "A_CVE_exploit",
+        "category_description": "CVE-mapped exploit (known vulnerability)",
+        "matched_strings": [
+          "$cve20082992"
+        ],
+        "meta": {
+          "ref": "CVE-2008-2992"
+        }
+      },
+      {
+        "rule": "collectEmailInfo",
+        "category": "A_CVE_exploit",
+        "category_description": "CVE-mapped exploit (known vulnerability)",
+        "matched_strings": [
+          "$cve20075659"
+        ],
+        "meta": {
+          "ref": "CVE-2007-5659"
+        }
+      },
+      {
+        "rule": "phoenix_pdf",
+        "category": "UNKNOWN",
+        "category_description": "Uncategorised \u2014 requires manual review",
+        "matched_strings": [
+          "$string3",
+          "$string7"
+        ],
+        "meta": {
+          "author": "Josh Berry",
+          "date": "2016-06-26",
+          "description": "Phoenix Exploit Kit PDF",
+          "hash0": "16de68e66cab08d642a669bf377368da",
+          "hash1": "bab281fe0cf3a16a396550b15d9167d5",
+          "sample_filetype": "pdf",
+          "yaragenerator": "https:\n   weight = 6\n   tag = ",
+          "weight": "6"
+        }
+      },
+      {
+        "rule": "oldversion_In_PDF",
+        "category": "D_structural_anomaly",
+        "category_description": "PDF structural anomaly (evasion / corruption)",
+        "matched_strings": [
+          "$ver"
+        ],
+        "meta": {
+          "description": "Old version PDF",
+          "author": "Lionel PRAT",
+          "reference": "Basic rule PDF",
+          "version": "0.1",
+          "var_match": "pdf_oldver12_bool",
+          "weight": "0"
+        }
+      },
+      {
+        "rule": "invalide_structure_PDF",
+        "category": "D_structural_anomaly",
+        "category_description": "PDF structural anomaly (evasion / corruption)",
+        "matched_strings": [
+          "$magic"
+        ],
+        "meta": {
+          "author": "Glenn Edwards (@hiddenillusion)",
+          "version": "0.1",
+          "description": "Invalide structure PDF",
+          "var_match": "pdf_invalid_struct_bool",
+          "tag": "attack.initial_access,attack.t1189,attack.t1192,attack.t1193,attack.t1194,attack.execution",
+          "weight": "5"
+        }
+      },
+      {
+        "rule": "invalid_trailer_structure",
+        "category": "D_structural_anomaly",
+        "category_description": "PDF structural anomaly (evasion / corruption)",
+        "matched_strings": [
+          "$magic"
+        ],
+        "meta": {
+          "author": "Glenn Edwards (@hiddenillusion)",
+          "version": "0.1",
+          "weight": "1"
+        }
+      },
+      {
+        "rule": "multiple_versions",
+        "category": "D_structural_anomaly",
+        "category_description": "PDF structural anomaly (evasion / corruption)",
+        "matched_strings": [
+          "$magic",
+          "$s0",
+          "$s1"
+        ],
+        "meta": {
+          "author": "Glenn Edwards (@hiddenillusion)",
+          "version": "0.1",
+          "description": "Written very generically and doesn't hold any weight - just something that might be useful to know about to help show incremental updates to the file being analyzed",
+          "weight": "1"
+        }
+      },
+      {
+        "rule": "js_wrong_version",
+        "category": "D_structural_anomaly",
+        "category_description": "PDF structural anomaly (evasion / corruption)",
+        "matched_strings": [
+          "$magic",
+          "$ver"
+        ],
+        "meta": {
+          "author": "Glenn Edwards (@hiddenillusion)",
+          "description": "JavaScript was introduced in v1.3",
+          "ref": "http:\n\t\tversion = ",
+          "weight": "2"
+        }
+      },
+      {
+        "rule": "FlateDecode_wrong_version",
+        "category": "D_structural_anomaly",
+        "category_description": "PDF structural anomaly (evasion / corruption)",
+        "matched_strings": [
+          "$magic",
+          "$ver"
+        ],
+        "meta": {
+          "author": "Glenn Edwards (@hiddenillusion)",
+          "description": "Flate was introduced in v1.2",
+          "ref": "http:\n\t\tversion = ",
+          "weight": "1"
+        }
+      },
+      {
+        "rule": "invalid_xref_numbers",
+        "category": "D_structural_anomaly",
+        "category_description": "PDF structural anomaly (evasion / corruption)",
+        "matched_strings": [
+          "$magic",
+          "$reg0"
+        ],
+        "meta": {
+          "author": "Glenn Edwards (@hiddenillusion)",
+          "version": "0.1",
+          "description": "The first entry in a cross-reference table is always free and has a generation number of 65,535",
+          "notes": "This can be also be in a stream...",
+          "weight": "1"
+        }
+      },
+      {
+        "rule": "js_splitting",
+        "category": "D_structural_anomaly",
+        "category_description": "PDF structural anomaly (evasion / corruption)",
+        "matched_strings": [
+          "$magic"
+        ],
+        "meta": {
+          "author": "Glenn Edwards (@hiddenillusion)",
+          "version": "0.1",
+          "description": "These are commonly used to split up JS code",
+          "weight": "2"
+        }
+      },
+      {
+        "rule": "header_evasion",
+        "category": "D_structural_anomaly",
+        "category_description": "PDF structural anomaly (evasion / corruption)",
+        "matched_strings": [
+          "$magic"
+        ],
+        "meta": {
+          "author": "Glenn Edwards (@hiddenillusion)",
+          "description": "3.4.1, 'File Header' of Appendix H states that ' Acrobat viewers require only that the header appear somewhere within the first 1024 bytes of the file.'  Therefore, if you see this trigger then any other rule looking to match the magic at 0 won't be applicable",
+          "ref": "http:\n                version = ",
+          "weight": "3"
+        }
+      },
+      {
+        "rule": "XDP_embedded_PDF",
+        "category": "H_embedded_object",
+        "category_description": "Embedded malicious object (EXE, Office, Flash)",
+        "matched_strings": [
+          "$header0"
+        ],
+        "meta": {
+          "author": "Glenn Edwards (@hiddenillusion)",
+          "version": "0.1",
+          "weight": "1"
+        }
+      },
+      {
+        "rule": "PDF_Document_with_Embedded_IQY_File",
+        "category": "H_embedded_object",
+        "category_description": "Embedded malicious object (EXE, Office, Flash)",
+        "matched_strings": [
+          "$pdf_magic"
+        ],
+        "meta": {
+          "Author": "InQuest Labs",
+          "Description": "This signature detects IQY files embedded within PDF documents which use a JavaScript OpenAction object to run the IQY."
+        }
+      },
+      {
+        "rule": "suspicious_obfuscation_using_unescape",
+        "category": "B_JS_attack",
+        "category_description": "JavaScript / ActionScript attack or obfuscation",
+        "matched_strings": [
+          "$h_reg1",
+          "$h_reg2",
+          "$h_reg3",
+          "$h_reg5"
+        ],
+        "meta": {
+          "revision": "1",
+          "date": "June 07 2020",
+          "author": "@tylabs",
+          "sigtype": "pdfexaminer_obfuscation",
+          "copyright": "Copyright 2020 tylabs.com. All rights reserved.",
+          "desc": "suspicious.obfuscation using unescape",
+          "mitre": "T1027",
+          "rank": "1"
+        }
+      },
+      {
+        "rule": "suspicious_javascript_object",
+        "category": "B_JS_attack",
+        "category_description": "JavaScript / ActionScript attack or obfuscation",
+        "matched_strings": [
+          "$h_raw1",
+          "$h_raw2"
+        ],
+        "meta": {
+          "revision": "1",
+          "date": "June 07 2020",
+          "author": "@tylabs",
+          "sigtype": "pdfexaminer_obfuscation",
+          "copyright": "Copyright 2020 tylabs.com. All rights reserved.",
+          "desc": "suspicious.javascript object",
+          "mitre": "T1027 T1059.007",
+          "rank": "1"
+        }
+      },
+      {
+        "rule": "suspicious_EmbeddedFile_my_rule_object",
+        "category": "UNKNOWN",
+        "category_description": "Uncategorised \u2014 requires manual review",
+        "matched_strings": [
+          "$embed"
+        ],
+        "meta": {
+          "revision": "1",
+          "date": "June 07 2020",
+          "author": "@tylabs",
+          "sigtype": "pdfexaminer_obfuscation",
+          "copyright": "Copyright 2020 tylabs.com. All rights reserved.",
+          "desc": "suspicious.javascript object",
+          "mitre": "T1027 T1059.007",
+          "rank": "1"
+        }
+      },
+      {
+        "rule": "pdf_exploit_Collab_collectEmailInfo_CVE_2008_0655",
+        "category": "A_CVE_exploit",
+        "category_description": "CVE-mapped exploit (known vulnerability)",
+        "matched_strings": [
+          "$h_raw3"
+        ],
+        "meta": {
+          "revision": "1",
+          "date": "June 07 2020",
+          "author": "@tylabs",
+          "sigtype": "pdfexaminer_obfuscation",
+          "copyright": "Copyright 2020 tylabs.com. All rights reserved.",
+          "desc": "pdf.exploit Collab.collectEmailInfo CVE-2008-0655",
+          "mitre": "T1203 T1204.002",
+          "rank": "5"
+        }
+      },
+      {
+        "rule": "suspicious_embedded_external_content",
+        "category": "H_embedded_object",
+        "category_description": "Embedded malicious object (EXE, Office, Flash)",
+        "matched_strings": [
+          "$h_raw1"
+        ],
+        "meta": {
+          "revision": "1",
+          "date": "June 07 2020",
+          "author": "@tylabs",
+          "sigtype": "pdfexaminer_obfuscation",
+          "copyright": "Copyright 2020 tylabs.com. All rights reserved.",
+          "desc": "suspicious.embedded external content",
+          "mitre": "T1566.002",
+          "rank": "1"
+        }
+      }
+    ],
+    "error": null
+  },
+  "disarm": {
+    "file_path": "/home/claude/pdf_cdr/samples/full_threat.pdf",
+    "success": true,
+    "total_removed": 8,
+    "total_sanitized": 3,
+    "total_duration_ms": 4.64,
+    "steps": [
+      {
+        "step_id": 1,
+        "step_name": "Metadata sanitization",
+        "attack_vector": "Metadata",
+        "items_removed": 0,
+        "items_sanitized": 3,
+        "details": [
+          "Sanitized docinfo /Producer: 'MalwareTool 2.0' \u2192 ''",
+          "Sanitized docinfo /Subject: 'Definitely not malware' \u2192 ''",
+          "Sanitized docinfo /Author: 'Attacker McEvil' \u2192 ''"
+        ],
+        "error": null,
+        "duration_ms": 0.81
+      },
+      {
+        "step_id": 2,
+        "step_name": "Code comment removal",
+        "attack_vector": "Code Comments",
+        "items_removed": 0,
+        "items_sanitized": 0,
+        "details": [
+          "PDF inter-object comments are stripped implicitly when pikepdf rewrites the file. Raw comment patterns in streams: 0 stream(s) noted."
+        ],
+        "error": null,
+        "duration_ms": 0.39
+      },
+      {
+        "step_id": 3,
+        "step_name": "Link removal",
+        "attack_vector": "Links",
+        "items_removed": 2,
+        "items_sanitized": 0,
+        "details": [
+          "Page 1: removed /Link annotation",
+          "Page 1: removed /FileAttachment annotation"
+        ],
+        "error": null,
+        "duration_ms": 0.98
+      },
+      {
+        "step_id": 4,
+        "step_name": "JavaScript/ActionScript removal",
+        "attack_vector": "Dynamic Resources and Scripts",
+        "items_removed": 3,
+        "items_sanitized": 0,
+        "details": [
+          "Removed /OpenAction (JavaScript) from catalog Root.",
+          "Removed /AA from catalog Root.",
+          "Removed /Names/JavaScript named action tree."
+        ],
+        "error": null,
+        "duration_ms": 0.57
+      },
+      {
+        "step_id": 5,
+        "step_name": "Embedded content removal",
+        "attack_vector": "Embedded Content",
+        "items_removed": 1,
+        "items_sanitized": 0,
+        "details": [
+          "Removed /Names/EmbeddedFiles named tree."
+        ],
+        "error": null,
+        "duration_ms": 0.3
+      },
+      {
+        "step_id": 7,
+        "step_name": "Multimedia content neutralization",
+        "attack_vector": "Multimedia and Image Content",
+        "items_removed": 0,
+        "items_sanitized": 0,
+        "details": [
+          "No multimedia content found."
+        ],
+        "error": null,
+        "duration_ms": 0.29
+      },
+      {
+        "step_id": 8,
+        "step_name": "Annotation removal",
+        "attack_vector": "Annotations",
+        "items_removed": 1,
+        "items_sanitized": 0,
+        "details": [
+          "Page 1: removed 1 annotation(s)."
+        ],
+        "error": null,
+        "duration_ms": 0.02
+      },
+      {
+        "step_id": 9,
+        "step_name": "Trigger and action removal",
+        "attack_vector": "Triggers and Actions",
+        "items_removed": 0,
+        "items_sanitized": 0,
+        "details": [
+          "No triggers or actions found."
+        ],
+        "error": null,
+        "duration_ms": 0.23
+      },
+      {
+        "step_id": 10,
+        "step_name": "AcroForm removal",
+        "attack_vector": "Acrobat Forms (AcroForm)",
+        "items_removed": 1,
+        "items_sanitized": 0,
+        "details": [
+          "Removed /AcroForm from catalog Root (0 field(s) inside)."
+        ],
+        "error": null,
+        "duration_ms": 0.03
+      },
+      {
+        "step_id": 11,
+        "step_name": "XFA form removal",
+        "attack_vector": "Adobe XML Forms Architecture (XFA) Form",
+        "items_removed": 0,
+        "items_sanitized": 0,
+        "details": [
+          "No XFA content found."
+        ],
+        "error": null,
+        "duration_ms": 0.6
+      },
+      {
+        "step_id": 12,
+        "step_name": "PDF function removal",
+        "attack_vector": "PDF Functions",
+        "items_removed": 0,
+        "items_sanitized": 0,
+        "details": [
+          "No dangerous PDF functions found."
+        ],
+        "error": null,
+        "duration_ms": 0.39
+      }
+    ],
+    "error": null
+  },
+  "reconstruct": {
+    "output_path": "/home/claude/pdf_cdr/outputs/clean_full_threat.pdf",
+    "quarantine_path": null,
+    "success": true,
+    "output_size_bytes": 862,
+    "input_size_bytes": 1798,
+    "size_reduction_pct": 52.06,
+    "validation_passed": true,
+    "duration_ms": 2.44,
+    "details": [
+      "Removed unreferenced resources (orphan cleanup).",
+      "Output validation passed: 1 page(s), 7 object(s).",
+      "Clean PDF written \u2192 /home/claude/pdf_cdr/outputs/clean_full_threat.pdf",
+      "Size: 1,798 bytes \u2192 862 bytes (+52.1%)"
+    ],
+    "error": null
+  },
+  "yara_post": {
+    "file_path": "/home/claude/pdf_cdr/outputs/clean_full_threat.pdf",
+    "scan_duration_ms": 2.16,
+    "match_count": 12,
+    "matched_rules": [
+      {
+        "rule": "phoenix_pdf",
+        "category": "UNKNOWN",
+        "category_description": "Uncategorised \u2014 requires manual review",
+        "matched_strings": [
+          "$string7"
+        ],
+        "meta": {
+          "author": "Josh Berry",
+          "date": "2016-06-26",
+          "description": "Phoenix Exploit Kit PDF",
+          "hash0": "16de68e66cab08d642a669bf377368da",
+          "hash1": "bab281fe0cf3a16a396550b15d9167d5",
+          "sample_filetype": "pdf",
+          "yaragenerator": "https:\n   weight = 6\n   tag = ",
+          "weight": "6"
+        }
+      },
+      {
+        "rule": "oldversion_In_PDF",
+        "category": "D_structural_anomaly",
+        "category_description": "PDF structural anomaly (evasion / corruption)",
+        "matched_strings": [
+          "$ver"
+        ],
+        "meta": {
+          "description": "Old version PDF",
+          "author": "Lionel PRAT",
+          "reference": "Basic rule PDF",
+          "version": "0.1",
+          "var_match": "pdf_oldver12_bool",
+          "weight": "0"
+        }
+      },
+      {
+        "rule": "invalide_structure_PDF",
+        "category": "D_structural_anomaly",
+        "category_description": "PDF structural anomaly (evasion / corruption)",
+        "matched_strings": [
+          "$magic"
+        ],
+        "meta": {
+          "author": "Glenn Edwards (@hiddenillusion)",
+          "version": "0.1",
+          "description": "Invalide structure PDF",
+          "var_match": "pdf_invalid_struct_bool",
+          "tag": "attack.initial_access,attack.t1189,attack.t1192,attack.t1193,attack.t1194,attack.execution",
+          "weight": "5"
+        }
+      },
+      {
+        "rule": "invalid_trailer_structure",
+        "category": "D_structural_anomaly",
+        "category_description": "PDF structural anomaly (evasion / corruption)",
+        "matched_strings": [
+          "$magic"
+        ],
+        "meta": {
+          "author": "Glenn Edwards (@hiddenillusion)",
+          "version": "0.1",
+          "weight": "1"
+        }
+      },
+      {
+        "rule": "multiple_versions",
+        "category": "D_structural_anomaly",
+        "category_description": "PDF structural anomaly (evasion / corruption)",
+        "matched_strings": [
+          "$magic",
+          "$s1"
+        ],
+        "meta": {
+          "author": "Glenn Edwards (@hiddenillusion)",
+          "version": "0.1",
+          "description": "Written very generically and doesn't hold any weight - just something that might be useful to know about to help show incremental updates to the file being analyzed",
+          "weight": "1"
+        }
+      },
+      {
+        "rule": "js_wrong_version",
+        "category": "D_structural_anomaly",
+        "category_description": "PDF structural anomaly (evasion / corruption)",
+        "matched_strings": [
+          "$magic",
+          "$ver"
+        ],
+        "meta": {
+          "author": "Glenn Edwards (@hiddenillusion)",
+          "description": "JavaScript was introduced in v1.3",
+          "ref": "http:\n\t\tversion = ",
+          "weight": "2"
+        }
+      },
+      {
+        "rule": "FlateDecode_wrong_version",
+        "category": "D_structural_anomaly",
+        "category_description": "PDF structural anomaly (evasion / corruption)",
+        "matched_strings": [
+          "$magic",
+          "$ver"
+        ],
+        "meta": {
+          "author": "Glenn Edwards (@hiddenillusion)",
+          "description": "Flate was introduced in v1.2",
+          "ref": "http:\n\t\tversion = ",
+          "weight": "1"
+        }
+      },
+      {
+        "rule": "invalid_xref_numbers",
+        "category": "D_structural_anomaly",
+        "category_description": "PDF structural anomaly (evasion / corruption)",
+        "matched_strings": [
+          "$magic",
+          "$reg1"
+        ],
+        "meta": {
+          "author": "Glenn Edwards (@hiddenillusion)",
+          "version": "0.1",
+          "description": "The first entry in a cross-reference table is always free and has a generation number of 65,535",
+          "notes": "This can be also be in a stream...",
+          "weight": "1"
+        }
+      },
+      {
+        "rule": "js_splitting",
+        "category": "D_structural_anomaly",
+        "category_description": "PDF structural anomaly (evasion / corruption)",
+        "matched_strings": [
+          "$magic"
+        ],
+        "meta": {
+          "author": "Glenn Edwards (@hiddenillusion)",
+          "version": "0.1",
+          "description": "These are commonly used to split up JS code",
+          "weight": "2"
+        }
+      },
+      {
+        "rule": "header_evasion",
+        "category": "D_structural_anomaly",
+        "category_description": "PDF structural anomaly (evasion / corruption)",
+        "matched_strings": [
+          "$magic"
+        ],
+        "meta": {
+          "author": "Glenn Edwards (@hiddenillusion)",
+          "description": "3.4.1, 'File Header' of Appendix H states that ' Acrobat viewers require only that the header appear somewhere within the first 1024 bytes of the file.'  Therefore, if you see this trigger then any other rule looking to match the magic at 0 won't be applicable",
+          "ref": "http:\n                version = ",
+          "weight": "3"
+        }
+      },
+      {
+        "rule": "XDP_embedded_PDF",
+        "category": "H_embedded_object",
+        "category_description": "Embedded malicious object (EXE, Office, Flash)",
+        "matched_strings": [
+          "$header0"
+        ],
+        "meta": {
+          "author": "Glenn Edwards (@hiddenillusion)",
+          "version": "0.1",
+          "weight": "1"
+        }
+      },
+      {
+        "rule": "PDF_Document_with_Embedded_IQY_File",
+        "category": "H_embedded_object",
+        "category_description": "Embedded malicious object (EXE, Office, Flash)",
+        "matched_strings": [
+          "$pdf_magic"
+        ],
+        "meta": {
+          "Author": "InQuest Labs",
+          "Description": "This signature detects IQY files embedded within PDF documents which use a JavaScript OpenAction object to run the IQY."
+        }
+      }
+    ],
+    "error": null
+  }
+}

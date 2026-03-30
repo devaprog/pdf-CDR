@@ -1,0 +1,10 @@
+original_file,mse,psnr_dB,ssim,pages_original,pages_cdr,is_identical,similarity_label,duration_ms
+full_threat.pdf,59.5907,30.38,0.994468,1,1,False,virtually identical,825.8
+suspicious.pdf,0.0,inf,1.0,1,1,True,virtually identical,765.6
+clean.pdf,0.0,inf,1.0,1,1,True,virtually identical,886.6
+
+=== AGGREGATE STATISTICS (replicates Tables 9 & 10) ===
+metric,mean,std,min,max,p25,p50,p75,n
+MSE,19.8636,28.0913,0.0000,59.590679,0.0000,0.0000,29.7953,3
+PSNR,30.3790,0.0000,30.3790,inf,30.3790,30.3790,30.3790,3
+SSIM,0.9982,0.0026,0.9945,1.0,0.9972,1.0000,1.0000,3
